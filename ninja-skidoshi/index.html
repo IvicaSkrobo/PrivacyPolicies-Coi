@@ -22,13 +22,7 @@
       border-bottom: 2px solid #e94560;
     }
 
-    header .logo {
-      font-size: 2.4rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      color: #fff;
-    }
-
+    header .logo { font-size: 2.4rem; font-weight: 800; letter-spacing: -1px; color: #fff; }
     header .logo span { color: #e94560; }
     header p { margin-top: 0.5rem; color: #aaa; font-size: 0.95rem; }
 
@@ -54,9 +48,22 @@
 
     p, li { font-size: 0.97rem; color: #ccc; }
     ul { padding-left: 1.4rem; margin-top: 0.4rem; }
-    ul li { margin-bottom: 0.3rem; }
+    ul li { margin-bottom: 0.4rem; }
     a { color: #e94560; text-decoration: none; }
     a:hover { text-decoration: underline; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.1rem 0.5rem;
+      border-radius: 3px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+    .tag-device { background: #1e3a2f; color: #4caf82; }
+    .tag-server { background: #3a1e1e; color: #e94560; }
+    .tag-local  { background: #1e1e3a; color: #7b8fe0; }
 
     .updated {
       display: inline-block;
@@ -88,64 +95,113 @@
   <p>
     Ninja Skidoshi is a free mobile game developed by <strong>Ivica Skrobo</strong>,
     available on Google Play and the Apple App Store.
-    This Privacy Policy explains what data is collected and how it is used.
+    This policy explains exactly what data is collected, where it goes, and what stays on your device.
     By playing the game you agree to this policy.
   </p>
-  <p>
-    Ninja Skidoshi contains <strong>no advertisements</strong> and
-    <strong>no in-app purchases</strong>. It is completely free to play.
+  <p style="margin-top:0.6rem;">
+    Ninja Skidoshi contains <strong>no advertisements</strong> and <strong>no real-money purchases</strong>.
+    In-game currency (gold coins) is earned by playing only.
   </p>
 
-  <h2>2. Data We Collect</h2>
-  <p>We collect minimal data required to operate the leaderboard:</p>
-  <ul>
-    <li><strong>Google Play Games player ID and display name</strong> – only if you choose to sign in with Google Play Games. Sign-in is optional.</li>
-    <li><strong>Your score and gameplay statistics</strong> – stored on the leaderboard via Microsoft PlayFab.</li>
-    <li><strong>Device type and OS version</strong> – collected automatically by PlayFab for crash diagnostics.</li>
-  </ul>
-  <p>We do <strong>not</strong> collect your email address, phone number, location, contacts, camera, or any other personal data.</p>
+  <h2>2. What We Collect and Why</h2>
+  <p>
+    Legend:
+    <span class="tag tag-server">sent to server</span>
+    <span class="tag tag-local">stays on device only</span>
+  </p>
 
-  <h2>3. How We Use Your Data</h2>
-  <ul>
-    <li>Display your score on the global leaderboard</li>
-    <li>Diagnose crashes and improve game stability</li>
+  <ul style="margin-top:1rem;">
+    <li>
+      <strong>Device identifier</strong> <span class="tag tag-server">sent to server</span><br />
+      Your device's unique ID (<code>SystemInfo.deviceUniqueIdentifier</code>) is used to create and identify
+      your PlayFab account without requiring an email or password. This is the only automatic identifier collected.
+    </li>
+    <li>
+      <strong>Display name</strong> <span class="tag tag-server">sent to server</span><br />
+      You choose a display name on first launch. It is stored in PlayFab and shown on the leaderboard.
+    </li>
+    <li>
+      <strong>High score</strong> <span class="tag tag-server">sent to server</span><br />
+      Your best score is submitted to the global leaderboard stored in PlayFab.
+    </li>
+    <li>
+      <strong>Level progress</strong> <span class="tag tag-server">sent to server</span><br />
+      Your current map and level progress are saved to PlayFab when you quit or pause the game,
+      so your progress is restored if you switch devices.
+    </li>
+    <li>
+      <strong>Unlocked character skins</strong> <span class="tag tag-server">sent to server</span><br />
+      Which ninja skins you have unlocked (using in-game gold coins) is stored in PlayFab.
+    </li>
+    <li>
+      <strong>In-game gold coin balance</strong> <span class="tag tag-server">sent to server</span><br />
+      Your earned gold coin balance is stored in PlayFab. Gold coins are earned by playing — there is no way to purchase them with real money.
+    </li>
+    <li>
+      <strong>Google Play Games player ID</strong> <span class="tag tag-server">sent to server</span> — Android only, optional<br />
+      If you tap "Connect with Google Play Games", your Google player ID is used to link your PlayFab
+      account to your Google account. This lets you recover your account across devices. Sign-in is
+      entirely optional — you can play without it using device ID only.
+    </li>
+    <li>
+      <strong>Audio settings, daily timer, selected skin</strong> <span class="tag tag-local">stays on device only</span><br />
+      These preferences are saved locally using Unity PlayerPrefs and are never transmitted anywhere.
+    </li>
   </ul>
-  <p>Your data is never sold, shared with advertisers, or used for marketing.</p>
+
+  <h2>3. What We Do NOT Collect</h2>
+  <ul>
+    <li>Your name, email address, phone number, or age</li>
+    <li>Your location or GPS data</li>
+    <li>Your contacts, camera, or microphone</li>
+    <li>Any payment or financial information</li>
+    <li>Usage analytics or crash reports (no analytics SDK is installed)</li>
+  </ul>
 
   <h2>4. Third-Party Services</h2>
-  <p>The game uses the following third-party services:</p>
+  <p>The game uses two external services:</p>
   <ul>
     <li>
       <a href="https://playfab.com/terms/" target="_blank" rel="noopener">Microsoft PlayFab</a>
-      – leaderboard and player data storage
+      – stores your account, scores, progress, skins, and gold coins on their servers.
+      PlayFab's servers are operated by Microsoft Azure.
     </li>
     <li>
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Games Services</a>
-      – optional sign-in (Android only)
+      – optional sign-in on Android only. Used solely to authenticate your PlayFab account.
     </li>
   </ul>
+  <p style="margin-top:0.6rem;">No advertising networks, analytics platforms, or other third parties receive your data.</p>
 
-  <h2>5. Children's Privacy</h2>
+  <h2>5. How Your Data Is Used</h2>
+  <ul>
+    <li>Identify and restore your game account</li>
+    <li>Display your score on the global leaderboard</li>
+    <li>Save your progress and unlocked content across devices</li>
+  </ul>
+  <p>Your data is never sold, shared with advertisers, or used for any purpose other than operating the game.</p>
+
+  <h2>6. Children's Privacy</h2>
   <p>
     Ninja Skidoshi is suitable for all ages. We do not knowingly collect personal information
-    from children under 13. If you believe a child has submitted data without parental consent,
-    contact us and we will delete it promptly.
+    from children under 13 beyond what is described above (device ID and chosen display name).
+    If you are a parent and believe your child has submitted data without your consent,
+    contact us and we will delete it within 30 days.
   </p>
 
-  <h2>6. Data Deletion</h2>
+  <h2>7. Data Deletion</h2>
   <p>
-    To request deletion of your leaderboard data, contact us at the email below
-    with your Google Play Games display name or player ID.
-    We will process your request within 30 days.
+    To delete your account and all associated data from PlayFab servers, contact us at the email
+    below with your in-game display name. We will process your request within 30 days.
   </p>
 
-  <h2>7. Changes to This Policy</h2>
+  <h2>8. Changes to This Policy</h2>
   <p>
-    If this policy changes, the updated version will be posted here with a new date.
+    If this policy changes, the updated version will be posted here with a new "Last updated" date.
     Continued use of the game after changes means you accept the updated policy.
   </p>
 
-  <h2>8. Contact</h2>
+  <h2>9. Contact</h2>
   <p>
     <strong>Ivica Skrobo</strong><br />
     <a href="mailto:skroboivica@gmail.com">skroboivica@gmail.com</a>
